@@ -1,0 +1,646 @@
+{
+  "name": "Sơ đồ bò 07",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst config = {};\n\nfor (const item of items) {\n  const row = item.json;\n  if (row.Code && row.Numbers) {\n    const key = String(row.Code).trim().toLowerCase();\n    const arr = String(row.Numbers).split(',').map(s => s.trim()).filter(s => s);\n    config[key] = arr;\n  }\n}\n\nreturn [{ json: { gian_config: config } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -9520,
+        7808
+      ],
+      "id": "8b7a4d38-9918-4d10-bece-5d9eaaa29041",
+      "name": "Transform Config"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1zHCCmubLLf2o2-gHALMLu2gOFuKB9On1ZBSWL2ITE8c",
+          "mode": "list",
+          "cachedResultName": "Bot Sơ Đồ Bò",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zHCCmubLLf2o2-gHALMLu2gOFuKB9On1ZBSWL2ITE8c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1974353965,
+          "mode": "list",
+          "cachedResultName": "gian_config",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zHCCmubLLf2o2-gHALMLu2gOFuKB9On1ZBSWL2ITE8c/edit#gid=1974353965"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -9840,
+        7792
+      ],
+      "id": "5bd8e132-70dd-4d08-8c80-c4591bb4f23e",
+      "name": "Load Gian Config",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KVtJFkYNXWEGpj7G",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1zHCCmubLLf2o2-gHALMLu2gOFuKB9On1ZBSWL2ITE8c",
+          "mode": "list",
+          "cachedResultName": "Bot Sơ Đồ Bò",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zHCCmubLLf2o2-gHALMLu2gOFuKB9On1ZBSWL2ITE8c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1333979729,
+          "mode": "list",
+          "cachedResultName": "Data_Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zHCCmubLLf2o2-gHALMLu2gOFuKB9On1ZBSWL2ITE8c/edit#gid=1333979729"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nhóm cược": "={{ $json.Bet_Code }}",
+            "Tin nhắn gốc": "={{ $json.Original_Message }}",
+            "Loại cược": "={{ $json.Bet_Type }}",
+            "Số cược": "={{ $json.Numbers }}",
+            "Ngày tháng": "={{ $json.Date }}",
+            "Tiền cược": "={{ $json.Amount_Per_Unit }}",
+            "Thời gian cược": "={{ $json.Timestamp }}",
+            "Tên nhóm": "={{ $json.IdTo }}",
+            "Zalo Name": "={{ $json.Zalo_Name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Zalo Name",
+              "displayName": "Zalo Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tin nhắn gốc",
+              "displayName": "Tin nhắn gốc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nhóm cược",
+              "displayName": "Nhóm cược",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Loại cược",
+              "displayName": "Loại cược",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Số cược",
+              "displayName": "Số cược",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tiền cược",
+              "displayName": "Tiền cược",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tên nhóm",
+              "displayName": "Tên nhóm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ngày tháng",
+              "displayName": "Ngày tháng",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Thời gian cược",
+              "displayName": "Thời gian cược",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -8464,
+        8048
+      ],
+      "id": "9d0f68a2-abc8-45bc-a692-16fb79545bd0",
+      "name": "Append to Data_Log1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KVtJFkYNXWEGpj7G",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "// ====================================================================\n// PARSE MESSAGE v3.56 (ROBUST GROUP NAME FINDER)\n// - Fix: Hàm tìm tên nhóm đa năng (Quét mọi vị trí: response, groupInfo, data...).\n// - Fix: Tự động parse nếu groupInfo bị biến thành chuỗi (String).\n// - Added: Debug info để kiểm tra lỗi.\n// ====================================================================\n\n// 1. CONFIG & PRE-FETCH\nconst inputItems = $input.all();\nconst firstItem = inputItems[0] || {};\nconst GIAN_TABLES = (firstItem.json && firstItem.json.gian_config) ? firstItem.json.gian_config : {};\nlet triggerItems = [];\ntry { triggerItems = $items(\"Zalo Trigger\"); } catch (e) {}\n\n// --- HELPER FUNCTIONS ---\nfunction getVNTime(dateInput) {\n  let d;\n  try {\n    d = dateInput ? new Date(dateInput) : new Date();\n    if (isNaN(d.getTime())) d = new Date();\n  } catch (e) { d = new Date(); }\n  const formatter = new Intl.DateTimeFormat('en-GB', {\n    timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit',\n    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false\n  });\n  const parts = formatter.formatToParts(d);\n  const get = (t) => parts.find(p => p.type === t).value;\n  const time = `${get('hour')}:${get('minute')}:${get('second')}`;\n  return {\n    iso: `${get('year')}-${get('month')}-${get('day')} ${time}`,\n    ddmmyy: `${get('day')}/${get('month')}/${get('year').slice(-2)}`,\n    time: time\n  };\n}\n\nfunction resolveEventTime(data){\n  const cands = [data.ts, data.timestamp, data.time, data.createdAt, data.createTime, data.date, data.message?.ts];\n  for (let v of cands){\n    if (v == null) continue;\n    if (typeof v === 'number' || /^\\d{10,13}$/.test(v)) {\n      let t = Number(v); if (String(t).length === 10) t *= 1000;\n      return getVNTime(t);\n    }\n    if (/^\\d{4}-\\d{2}/.test(v)) return getVNTime(v);\n  }\n  return getVNTime(); \n}\n\n// --- HAM TIM TEN NHOM MANH ME ---\nfunction findGroupName(item, data) {\n    // 1. Thu tim truc tiep trong item.json.groupInfo\n    let g = item.json.groupInfo;\n    if (g) {\n        if (typeof g === 'string') { try { g = JSON.parse(g); } catch(e){} }\n        if (g && g.name) return g.name;\n        if (g && g.response && g.response.name) return g.response.name; // Long nhau\n    }\n\n    // 2. Thu tim trong item.json.response (Tu node Merge)\n    let r = item.json.response;\n    if (r) {\n        if (typeof r === 'string') { try { r = JSON.parse(r); } catch(e){} }\n        if (r && r.name) return r.name;\n    }\n    \n    // 3. Thu tim trong item.json.data.groupInfo (Tu Edit Fields cu)\n    if (item.json.data && item.json.data.groupInfo && item.json.data.groupInfo.name) return item.json.data.groupInfo.name;\n\n    // 4. Thu tim cac key thong thuong khac\n    if (item.json.groupName) return item.json.groupName;\n    if (data.groupName) return data.groupName;\n\n    return null; // Khong tim thay\n}\n\nfunction removeVietnameseAccent(str) {\n  if (!str) return '';\n  let s = String(str).trim().toLowerCase();\n  s = s.replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g, \"a\");\n  s = s.replace(/[èéẹẻẽêềếệểễ]/g, \"e\");\n  s = s.replace(/[ìíịỉĩ]/g, \"i\");\n  s = s.replace(/[òóọỏõôồốộổỗơờớợởỡ]/g, \"o\");\n  s = s.replace(/[ùúụủũưừứựửữ]/g, \"u\");\n  s = s.replace(/[ỳýỵỷỹ]/g, \"y\");\n  s = s.replace(/đ/g, \"d\");\n  return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\n}\n\nfunction normalizeMessage(msg) {\n  let s = removeVietnameseAccent(msg);\n  s = s.replace(/\\b([bdl])\\./gi, '$1 '); \n  s = s.replace(/[:\\-_,!]/g, ' '); \n  s = s.replace(/-/g, ' ');\n  s = s.replace(/(\\w)=/g, '$1 = ');\n  s = s.replace(/=(\\w)/g, '= $1');\n  s = s.replace(/×/g, 'x');\n  s = s.replace(/=/g, ' = '); \n  s = s.replace(/(\\d)\\.(\\d)/g, '$1_DOT_$2');\n  s = s.replace(/\\./g, ' ; '); \n  s = s.replace(/_DOT_/g, '.');\n  s = s.replace(/(\\d)\\s*;\\s*(?=\\d)/g, '$1 '); \n  s = s.replace(/(\\d)x(\\d)/gi, '$1 x $2'); \n  s = s.replace(/([a-z])x(\\d)/gi, '$1 x $2'); \n  s = s.replace(/\\bx(?:ien)?\\s*[: ]*([234])(?:\\s*:|\\b)(?!\\s*(?:tr|trieu|k|nghin|d|vnd|t)\\b)/gi, ' xien$1 ');\n  s = s.replace(/\\bxien\\s*doi\\b/g, 'xien2'); \n  s = s.replace(/\\bxien\\b/gi, 'x'); \n  s = s.replace(/\\b(?:xien\\s*(?:vong|quay)|xq|vg|vong)\\b/g, 'xv');\n  s = s.replace(/\\bxv([234])(?:\\s*:|\\b)/g, 'xv $1');\n  s = s.replace(/\\b(?:3\\s*cang|ba\\s*cang|3cang|cang)\\b/g, '3c');\n  s = s.replace(/\\b(?:trieu|treiu|tr|t)\\b/gi, 'tr');\n  s = s.replace(/([0-9.,\\s]+?)\\s*m[cs]\\s*([\\d.,]+(?:k|tr|nghin)?)/g, '$1 moi con $2');\n  s = s.replace(/\\b(?:moi\\s*so|ms|mc|mot\\s*con)\\b/g, 'moi con');\n  s = s.replace(/\\(([^)]*)\\)/g, (full, inner) => {\n    const cleanInner = removeVietnameseAccent(inner).trim();\n    return /\\bbo\\b/.test(cleanInner) ? `(${cleanInner})` : ' ';\n  });\n  s = s.replace(/(\\d)\\s+(k|tr|nghin|d|vnd)/gi, '$1$2'); \n  s = s.replace(/(\\d\\s*(?:k|tr|nghin|d|vnd))/gi, '$1 ; ');\n  s = s.replace(/=\\s*(\\d+)(?!\\w)/g, '= $1 ; ');\n  return s.replace(/[\\n\\r]+/g, ' ').replace(/;/g, ' ; ').replace(/\\s+/g, ' ').trim();\n}\n\nfunction parseNumbers(s, expectLength=null, dedup=false){\n  if (!s) return [];\n  const textWithoutBo = String(s).replace(/\\(.*?\\)/g, ''); \n  const cleanedText = textWithoutBo.replace(/\\bxien[234]\\b/g, ' '); \n  let cleaned = cleanedText.replace(/[.,\\-–—]/g,' ').replace(/[^\\d\\s]/g,' ').replace(/\\s+/g,' ').trim();\n  const raw = cleaned.split(' ').filter(n=>n && /^\\d+$/.test(n));\n  const out = [];\n  for (const num of raw) {\n    let val = num;\n    if (expectLength===1) val = num.slice(-1);\n    else if (expectLength===2) val = (num.length===1 ? num.padStart(2,'0') : (num.length>2 ? num.slice(-2) : num));\n    else if (expectLength===3) val = (num.length===3 ? num : num.slice(0,3));\n    out.push(val);\n  }\n  return dedup ? [...new Set(out)] : out;\n}\n\nfunction parseAmount(s){\n  if (!s) return 0;\n  let full = String(s).toLowerCase().replace(/\\s+/g,'');\n  if (full.startsWith('x')) full = full.substring(1);\n  if (/tr/.test(full)) { \n      let numPart = full.replace(/[^0-9.,]/g, '').replace(/,/g, '.');\n      return Math.round(parseFloat(numPart) * 1_000_000);\n  }\n  if (/k|nghin|d|vnd/.test(full)) {\n      let numPart = full.replace(/[^0-9.,]/g, '').replace(/,/g, '.');\n      return Math.round(parseFloat(numPart) * 1000);\n  }\n  let n = parseFloat(full.replace(/,/g,'.'));\n  if (isNaN(n)) return 0;\n  if (n < 10000) return n * 1000;\n  return n;\n}\n\nfunction extractAmountAndClean(cmd) {\n  const regexUnit = /([\\d.,]+\\s*(?:k|tr|nghin|d|vnd))/i; \n  const regexExplicit = /(?:=|x|b|:)\\s*([\\d.,]+)(?!\\w)/i;\n  let amtMatch = cmd.match(new RegExp(`(?:=|x|b|:)\\\\s*${regexUnit.source}`, 'i')) || \n                 cmd.match(new RegExp(`moi\\\\s*con\\\\s*${regexUnit.source}`, 'i')) ||\n                 cmd.match(new RegExp(`\\\\b${regexUnit.source}\\\\b`, 'i'));\n  if (!amtMatch) { amtMatch = cmd.match(regexExplicit); }\n  let amt = 0;\n  let cleanCmd = cmd;\n  if (amtMatch) {\n    amt = parseAmount(amtMatch[1]);\n    if (amt > 0) cleanCmd = cmd.replace(amtMatch[0], ''); \n  }\n  return { amt, cleanCmd };\n}\n\nfunction generateIndexCombinations(n, k){\n  const result=[]; const combo=[];\n  function backtrack(start,depth){\n    if(depth===k){result.push(combo.slice());return;}\n    for(let i=start;i<=n-(k-depth);i++){combo[depth]=i;backtrack(i+1,depth+1);}\n  }\n  if(k>=1&&k<=n) backtrack(0,0);\n  return result;\n}\n\nfunction expandDauDitHighLow(kind){\n  const nums=[];\n  const r=(s,e,isDau)=> {for(let i=s;i<=e;i++) for(let j=0;j<=9;j++) nums.push(isDau ? `${i}${j}` : `${j}${i}`);};\n  if(kind==='DAU_CAO') r(5,9,true); else if(kind==='DAU_THAP') r(0,4,true);\n  else if(kind==='DIT_CAO') r(5,9,false); else if(kind==='DIT_THAP') r(0,4,false);\n  else if(kind.includes('LE') || kind.includes('CHAN')){\n     const isDau = kind.startsWith('DAU');\n     const isLe = kind.includes('LE');\n     const filter = isLe ? [1,3,5,7,9] : [0,2,4,6,8];\n     for(let f of filter) for(let x=0;x<=9;x++) nums.push(isDau ? `${f}${x}` : `${x}${f}`);\n  }\n  return [...new Set(nums)];\n}\n\nfunction expandParity(p1, p2) {\n  const odds = ['1','3','5','7','9'];\n  const evens = ['0','2','4','6','8'];\n  const set1 = (p1 === 'le') ? odds : evens;\n  const set2 = (p2 === 'le') ? odds : evens;\n  const nums = [];\n  set1.forEach(a => { set2.forEach(b => nums.push(a + b)); });\n  return nums;\n}\n\nfunction getPredefinedSet(type) {\n    if (type === 'CHAP' || type === 'KEP') return ['00','11','22','33','44','55','66','77','88','99'];\n    if (type === 'SAT_KEP') return ['01','10','12','21','23','32','34','43','45','54','56','65','67','76','78','87','89','98','90','09'];\n    if (type === 'KEP_LECH') return ['05','50','16','61','27','72','38','83','49','94'];\n    return [];\n}\n\nfunction filterNumbersByCmd(nums, cmdString) {\n    if (!cmdString.includes('bo')) return nums; \n    let res = [...nums];\n    const norm = removeVietnameseAccent(cmdString).toLowerCase();\n    const mDit = norm.match(/bo\\s*(?:dit|duoi)\\s*([0-9,\\s]+)/);\n    if(mDit) { const bads = parseNumbers(mDit[1], 1); res = res.filter(n => !bads.includes(n[1])); }\n    const mDau = norm.match(/bo\\s*dau\\s*([0-9,\\s]+)/);\n    if(mDau) { const bads = parseNumbers(mDau[1], 1); res = res.filter(n => !bads.includes(n[0])); }\n    const mTong = norm.match(/bo\\s*tong\\s*([0-9,\\s]+)/);\n    if(mTong) { const bads = parseNumbers(mTong[1], 1); res = res.filter(n => !bads.includes(String((parseInt(n[0])+parseInt(n[1]))%10))); }\n    const mNum = norm.match(/bo\\s+(?!dau|dit|duoi|tong)([0-9,\\s]+)/);\n    if(mNum) { const bads = parseNumbers(mNum[1], 2); res = res.filter(n => !bads.includes(n)); }\n    return res;\n}\n\nfunction parseBoOptionsFromText(text){\n  const norm = removeVietnameseAccent(String(text||'')).toLowerCase();\n  const bo = { boChap:false, boDauDigits:new Set(), boDitDigits:new Set(), boNumbers:new Set(), boTongTargets:new Set() };\n  return bo;\n}\n\nfunction shouldSkipByBoOptions(number, bo){\n  if(!number) return true;\n  const raw = String(number).replace(/\\D/g,''); \n  if(raw.length < 2) return false;\n  return false;\n}\n\nconst R = (type, nums, amt, sub='') => ({ type, nums, amt, sub });\n\nconst strategies = [\n  { regex: /\\bde\\s*dau\\s*chap\\b/, fn: (cmd) => { const { amt } = extractAmountAndClean(cmd); return [R('DE', getPredefinedSet('CHAP'), amt, 'CHAP')]; }},\n  { regex: /\\b(3c|bc|3\\s*cang|ba\\s*cang|3\\s*so)\\b/, fn: (cmd) => { const { amt, cleanCmd } = extractAmountAndClean(cmd); const body = cleanCmd.replace(/\\b(3c|bc|3\\s*cang|ba\\s*cang|3\\s*so)\\b/g, ''); const nums3 = parseNumbers(body, 3); const valid3 = nums3.filter(n => n.length===3); const results = []; valid3.forEach(n => results.push(R('BA_CANG', [n], amt, 'NUM'))); return results.length ? results : null; }},\n  { regex: /\\b(le|chan)\\s*(le|chan)\\b/, fn: (cmd) => { const m = cmd.match(/\\b(le|chan)\\s*(le|chan)\\b/); const { amt } = extractAmountAndClean(cmd); return [R('DE', expandParity(m[1], m[2]), amt, `DE_${m[1].toUpperCase()}_${m[2].toUpperCase()}`)]; }},\n  { regex: /\\bdau\\s+([0-9.,\\s]+)\\s+(?:ghep\\s*(?:duoi|dit)|ghep)\\s+([0-9.,\\s]+)/, fn: (cmd) => { const { amt, cleanCmd } = extractAmountAndClean(cmd); const m = cleanCmd.match(/\\bdau\\s+([0-9.,\\s]+)\\s+(?:ghep\\s*(?:duoi|dit)|ghep)\\s+([0-9.,\\s]+)/); if(!m) return null; const heads = parseNumbers(m[1], 1); const tails = parseNumbers(m[2], 1); const nums = []; for(let h of heads) for(let t of tails) nums.push(h+t); return [R('DE', nums, amt, 'GHEP_DAU_DUOI')]; }},\n  \n  { regex: /\\btong\\s*([0-9,\\s]+|le|chan|tren|duoi)/, fn: (cmd) => { const { amt, cleanCmd } = extractAmountAndClean(cmd); let nums = []; const allDe = []; for(let i=0;i<100;i++) allDe.push(String(i).padStart(2,'0')); if (cleanCmd.includes('tong le')) nums = allDe.filter(n=>(parseInt(n[0])+parseInt(n[1]))%2!==0); else if (cleanCmd.includes('tong chan')) nums = allDe.filter(n=>(parseInt(n[0])+parseInt(n[1]))%2===0); else if (cleanCmd.includes('tren')) { const th = parseInt(cleanCmd.match(/tren\\s*(\\d+)/)?.[1]||10); nums = allDe.filter(n=>(parseInt(n[0])+parseInt(n[1])) > th); } else if (cleanCmd.includes('duoi')) { const th = parseInt(cleanCmd.match(/duoi\\s*(\\d+)/)?.[1]||10); nums = allDe.filter(n=>(parseInt(n[0])+parseInt(n[1])) < th); } else { const m = cleanCmd.match(/\\btong\\s*([0-9,\\s]+)/); if(m) { const targets = parseNumbers(m[1], 1); nums = allDe.filter(n => targets.includes(String((parseInt(n[0])+parseInt(n[1]))%10))); } } if (nums.length > 0) nums = filterNumbersByCmd(nums, cleanCmd); if (nums.length === 0) return null; return [R('DE', nums, amt, 'TONG')]; }},\n  { regex: /\\b(?:de\\s*)?(chap|kep|sat\\s*kep|kep\\s*lech|kep\\s*bang)\\b/, fn: (cmd) => { const { amt, cleanCmd } = extractAmountAndClean(cmd); let nums = []; if (cmd.includes('sat kep')) nums = getPredefinedSet('SAT_KEP'); else if (cmd.includes('kep lech')) nums = getPredefinedSet('KEP_LECH'); else nums = getPredefinedSet('CHAP'); nums = filterNumbersByCmd(nums, cleanCmd); return [R('DE', nums, amt, 'CHAP')]; }},\n  { regex: /\\b(dau|dit|duoi)\\s*(cao|thap|le|chan)/, fn: (cmd) => { const m = cmd.match(/\\b(dau|dit|duoi)\\s*(cao|thap|le|chan)/); const type = (m[1]==='dau') ? 'DAU' : 'DIT'; const key = `${type}_${m[2].toUpperCase()}`; const { amt } = extractAmountAndClean(cmd); return [R(type, expandDauDitHighLow(key), amt, key)]; }},\n  { regex: /\\b(dau\\s*(?:dit|duoi)|dd)\\s*([0-9.,\\s]+)/, fn: (cmd) => { const { amt, cleanCmd } = extractAmountAndClean(cmd); const body = cleanCmd.replace(/\\b(dau\\s*(?:dit|duoi)|dd)\\s*/, ''); const digits = parseNumbers(body, 1); if (!digits.length) return null; const results = []; let numsDau = []; digits.forEach(d => { for(let i=0;i<=9;i++) numsDau.push(d+i); }); results.push(R('DAU', numsDau, amt, 'DAU')); let numsDit = []; digits.forEach(d => { for(let i=0;i<=9;i++) numsDit.push(i+d); }); results.push(R('DIT', numsDit, amt, 'DIT')); return results; }},\n  { regex: /\\b(dau|dit|duoi)\\s*([0-9.,\\s]+)/, fn: (cmd) => { if (cmd.includes('ghep')) return null; const m = cmd.match(/\\b(dau|dit|duoi)\\s*([0-9.,\\s]+)/); let type = (m[1]==='dau') ? 'DAU' : 'DIT'; if (cmd.includes('de ')) type = 'DE'; const digits = parseNumbers(m[2], 1); if(!digits.length) return null; const { amt, cleanCmd } = extractAmountAndClean(cmd); let nums = []; for(let d of digits) { if(m[1]==='dau') for(let i=0;i<=9;i++) nums.push(d+i); else for(let i=0;i<=9;i++) nums.push(i+d); } nums = filterNumbersByCmd(nums, cleanCmd); return [R(type, nums, amt, type)]; }},\n  { regex: /\\b(ghi\\s*e|g)\\s*([a-z0-9]+)/, fn: (cmd) => { const m = cmd.match(/\\b(ghi\\s*e|g)\\s*([a-z0-9]+)/); const code = m[2].toLowerCase(); if (!GIAN_TABLES[code]) return null; const { amt } = extractAmountAndClean(cmd); return [R('GIAN', GIAN_TABLES[code], amt, 'GIAN_'+code.toUpperCase())]; }},\n  { regex: /(?:xien\\s*vong|xv)/, fn: (cmd) => { const { amt, cleanCmd } = extractAmountAndClean(cmd); const body = cleanCmd.replace(/\\bxv\\s*[234]?\\b/, '').replace(/\\bxv\\b/, ''); const nums = parseNumbers(body, 2, false); if (nums.length < 2) return null; const sizeMatch = cmd.match(/\\bxv\\s*([234])(?!\\d)/); const sizes = sizeMatch ? [parseInt(sizeMatch[1])] : [2,3,4].filter(s => s <= nums.length); const results = []; for (let s of sizes) { const combos = generateIndexCombinations(nums.length, s); for(let idxs of combos) { const pair = idxs.map(i => nums[i]).join(','); const typeCode = sizeMatch ? `XIEN_VONG_${s}` : `XIEN_VONG_AUTO`; results.push(R(typeCode, [pair], amt, 'XIEN_VONG')); } } return results; }},\n  { regex: /\\bxien([234])\\b/, fn: (cmd) => { const match = cmd.match(/\\bxien([234])/); const size = parseInt(match[1]); let body = cmd.replace(/.*?xien[234]\\s*:?/, ''); const { amt, cleanCmd } = extractAmountAndClean(body); const nums = parseNumbers(cleanCmd, 2, false); const results = []; if (nums.length >= size) { for(let i=0; i<nums.length; i+=size) { if(i+size <= nums.length) { results.push(R('XIEN'+size, [nums.slice(i, i+size).join(',')], amt, 'XIEN')); } } } return results; }},\n  { regex: /^\\s*x\\s+(?!v|q)([0-9.,\\s]+)/, fn: (cmd) => { const bodyRaw = cmd.replace(/^\\s*x\\s+/, ''); const { amt, cleanCmd } = extractAmountAndClean(bodyRaw); const nums = parseNumbers(cleanCmd, 2, false); if (nums.length >= 2) { const type = `XIEN${nums.length}`; if (nums.length > 4) return null; return [R(type, [nums.join(',')], amt, 'XIEN_AUTO')]; } return null; }},\n  { regex: /\\b(bao\\s*lo|bao|bl|lo|b)\\b/, fn: (cmd) => { const { amt, cleanCmd } = extractAmountAndClean(cmd); const nums = parseNumbers(cleanCmd, 2); if (!nums.length) return null; return [R('BAO_LO', nums, amt, 'NUM')]; }},\n  { regex: /\\b(de|db|d)\\b/, fn: (cmd) => { const { amt, cleanCmd } = extractAmountAndClean(cmd); const nums = parseNumbers(cleanCmd, 2); if (!nums.length) return null; return [R('DE', nums, amt, 'NUM')]; }}\n];\n\nlet output = [];\nfor (let i = 0; i < inputItems.length; i++) {\n  const item = inputItems[i];\n  let data = item.json.message?.data || item.json.data || item.json || {};\n  let geminiText = item.json.content?.parts?.[0]?.text || item.json.text || item.json.content || item.json.output || '';\n  if (!geminiText && data.content) geminiText = data.content;\n  else if (!geminiText && triggerItems.length > 0) geminiText = triggerItems[i]?.json?.message?.data?.content || '';\n\n  let zaloName = data.dName || 'Unknown';\n  let zaloId = data.uidFrom || '';\n  if (zaloName === 'Unknown' && triggerItems.length > 0) {\n     const tItem = triggerItems[i]?.json || triggerItems[0]?.json || {};\n     zaloName = tItem.message?.data?.dName || tItem.dName || 'Unknown';\n     zaloId = tItem.message?.data?.uidFrom || tItem.uidFrom || '';\n  }\n  let groupId = data.idTo || item.json.groupInfo?.groupId || item.json.groupId || '';\n  \n  // ==========================================================\n  // NEW: TIM TEN NHOM TU DONG (ROBUST MODE)\n  // ==========================================================\n  let detectedGroupName = findGroupName(item, data);\n  let groupNameRaw = detectedGroupName || data.idTo || 'Private Chat';\n  \n  const original = geminiText || ''; \n  const boOptsMessage = parseBoOptionsFromText(original);\n  const ev = resolveEventTime(data);\n  \n  const baseJson = { \n      Date: ev.ddmmyy, \n      Timestamp: ev.iso, \n      Zalo_ID: zaloId, \n      Zalo_Name: zaloName, \n      IdTo: groupNameRaw, // Ten nhom da tim duoc\n      Group_ID: groupId, \n      Original_Message: original, \n      Message_ID: data.msgId || '', \n      Status: 'ACTIVE',\n      Debug_GroupName: detectedGroupName // <--- TRUONG DEBUG: Kiem tra xem tim duoc ten gi\n  };\n\n  if (!String(original).trim()) {\n    output.push({ json: { ...baseJson, is_bet_message: false, Error: 'Empty' } });\n    continue;\n  }\n\n  const commands = normalizeMessage(original).split(/;|(?<=\\d)\\.(?=\\D)/);\n  let failReason = '';\n  let tempBets = [];\n  let lastType = 'DE'; \n  let lastAmt = 0;\n\n  for (const rawCmd of commands) {\n    const cmd = rawCmd.trim();\n    if (!cmd) continue;\n    const cmdNoBo = cmd.replace(/\\([^)]*\\)/g, ''); \n    \n    // Explicit Type Memory\n    if (/^(?:3c|bc|3\\s*cang|ba\\s*cang)$/i.test(cmdNoBo)) { lastType = 'BA_CANG'; continue; }\n    if (/^(?:bao|lo|bl|bao\\s*lo)$/i.test(cmdNoBo)) { lastType = 'BAO_LO'; continue; }\n    if (/^(?:de|db|de\\s*dau|de\\s*duoi)$/i.test(cmdNoBo)) { lastType = 'DE'; continue; }\n    \n    let matched = false;\n    let cmdBets = []; \n\n    for (const strategy of strategies) {\n      if (strategy.regex.test(cmdNoBo)) {\n        const results = strategy.fn(cmd);\n        if (results && results.length) {\n          results.forEach(res => {\n             lastType = res.type; \n             if(res.amt > 0) lastAmt = res.amt;\n             res.nums.forEach(n => {\n               let finalType = res.type;\n               if(res.type === 'XIEN_VONG_AUTO') { finalType = `XIEN_VONG_${n.split(',').length}`; }\n               cmdBets.push({ type: finalType, sub: res.sub, num: n, amt: res.amt });\n             });\n          });\n          matched = true; \n          break;\n        }\n      }\n    }\n    \n    // FALLBACK LOGIC\n    if (!matched && /\\d/.test(cmd)) {\n         const { amt, cleanCmd } = extractAmountAndClean(cmd);\n         let currentAmt = amt;\n         if(currentAmt > 0) lastAmt = currentAmt;\n         \n         if (/[a-z]/i.test(cleanCmd.replace(/,/g,''))) {\n             // Noise\n         } else {\n             if (lastType === 'XIEN_VONG_AUTO' || lastType.includes('XIEN_VONG')) {\n                 const nums = parseNumbers(cleanCmd, 2, false);\n                 if (nums.length >= 2) {\n                     const sizes = [2,3,4].filter(s => s <= nums.length);\n                     const targetSizes = (lastType !== 'XIEN_VONG_AUTO') ? [parseInt(lastType.match(/XIEN_VONG_(\\d)/)[1])] : sizes;\n                     for (let s of targetSizes) {\n                        const combos = generateIndexCombinations(nums.length, s);\n                        for(let idxs of combos) {\n                           const pair = idxs.map(i => nums[i]).join(',');\n                           cmdBets.push({ type: `XIEN_VONG_${s}`, sub: 'CONT', num: pair, amt: currentAmt });\n                        }\n                     }\n                     matched = true;\n                 }\n             } else if (lastType.startsWith('XIEN') || lastType.startsWith('X')) {\n                 const nums = parseNumbers(cleanCmd, 2, false);\n                 if (nums.length >= 2) {\n                     const size = nums.length <= 4 ? nums.length : 2; // Auto 2, 3, 4\n                     const type = 'XIEN' + size;\n                     cmdBets.push({ type: type, sub: 'CONT', num: nums.join(','), amt: currentAmt });\n                     matched = true;\n                 }\n             } else {\n                 const nums = parseNumbers(cleanCmd, (lastType.includes('XIEN')?2:(lastType==='BA_CANG'?3:2)));\n                 if (nums.length) {\n                    const isXien = lastType.startsWith('XIEN') && !lastType.includes('VONG');\n                    const size = isXien ? (parseInt(lastType.replace(/\\D/g,'')) || 2) : 1;\n                    \n                    if (isXien && nums.length >= size) {\n                       for(let j=0; j<nums.length; j+=size) {\n                           if(j+size <= nums.length) cmdBets.push({ type: lastType, sub: 'CONT', num: nums.slice(j, j+size).join(','), amt: currentAmt });\n                       }\n                       matched = true;\n                    } else if (!isXien) {\n                       nums.forEach(n => cmdBets.push({ type: lastType, sub: 'CONT', num: n, amt: currentAmt }));\n                       matched = true;\n                    }\n                 }\n             }\n         }\n    }\n\n    if (matched) {\n        cmdBets.forEach(b => { if (b.amt === 0 && lastAmt > 0) b.amt = lastAmt; });\n        const validBets = cmdBets.filter(b => b.amt > 0);\n        if (validBets.length > 0) {\n            tempBets.push(...validBets);\n        } else if (cmdBets.length > 0 && lastAmt > 0) {\n             cmdBets.forEach(b => b.amt = lastAmt);\n             tempBets.push(...cmdBets);\n        }\n    } \n  }\n\n  if (tempBets.length > 0) {\n    for (const b of tempBets) {\n      if (shouldSkipByBoOptions(b.num, boOptsMessage)) continue; \n      output.push({\n        json: { ...baseJson, is_bet_message: true, Bet_Code: groupKey(b.type), Bet_Type: b.type, Bet_SubType: b.sub, Numbers: formatNumbersForSheets(b.num), Amount_Per_Unit: b.amt, Total_Amount: b.amt }\n      });\n    }\n  } else {\n    const reason = failReason || 'Không tìm thấy lệnh cược hợp lệ.';\n    output.push({ json: { ...baseJson, is_bet_message: false, Error: 'Error', Reason: reason } });\n  }\n}\n\nfunction groupKey(t){\n  if(t.startsWith('XIEN') || t.startsWith('XV') || t.startsWith('X')) {\n    if (t.includes('2')) return 'X2';\n    if (t.includes('3')) return 'X3';\n    if (t.includes('4')) return 'X4';\n    return 'X'; \n  }\n  if(t==='BAO_LO') return 'B';\n  if(t==='BA_CANG' || t==='BC') return 'BC';\n  if(t.startsWith('GIAN')) return 'D';\n  return 'D';\n}\nfunction formatNumbersForSheets(n){\n  if(typeof n==='string' && (n.includes(',') || /^\\d+$/.test(n))) return \"'\"+n;\n  return n;\n}\nreturn output;"
+      },
+      "id": "d6f1e2bc-9988-4987-a58e-40f436935a77",
+      "name": "Parse Message (With Date)1",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -8752,
+        8048
+      ],
+      "executeOnce": false,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -9088,
+        8048
+      ],
+      "id": "e856d6b0-2056-4e50-9c8a-f122b97ffc9a",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "eventTypes": [
+          "message_group"
+        ]
+      },
+      "type": "n8n-nodes-ultimate.zaloTrigger",
+      "typeVersion": 1,
+      "position": [
+        -10800,
+        8192
+      ],
+      "id": "1c0daabf-09e2-492f-9f63-903530edbe85",
+      "name": "Zalo Trigger1",
+      "credentials": {
+        "zaloApi": {
+          "id": "VJTNyWEr6rC8bT0K",
+          "name": "077902xx _ Cic Ai _ 10:38 05/01"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lấy item hiện tại\nconst item = $input.item;\n\n// Kiểm tra binary property \"data\"\nif (item.binary && item.binary.data) {\n  const bin = item.binary.data;\n\n  // 1. Đổi đuôi file từ .jpg sang .jpeg\n  if (bin.fileName) {\n    bin.fileName = bin.fileName.replace(/\\.jpg$/i, '.jpeg');\n  } else {\n    // nếu không có sẵn tên file thì đặt luôn\n    bin.fileName = 'zalo-' + ($json.message?.data?.msgId || Date.now()) + '.jpeg';\n  }\n\n  // 2. Ép mimeType thành image/jpeg\n  bin.mimeType = 'image/jpeg';\n}\n\nreturn item;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -9664,
+        8432
+      ],
+      "id": "d6ccf111-6f58-4ea6-8292-cef40f91cc2d",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.data.content.href }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -9872,
+        8432
+      ],
+      "id": "5492ab58-4e7a-45ad-8397-323a56c8041a",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "inputType": "binary"
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -9472,
+        8432
+      ],
+      "id": "b6c82374-2595-41d4-ba4b-49510986977b",
+      "name": "Upload a file1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JvTYLjbxpick3Zqp",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "=={{ { \n  \"fileUri\": $json.fileUri,\n  \"mimeType\": \"image/jpeg\"\n} }}\n\n",
+        "options": {
+          "dotNotation": false
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -9264,
+        8432
+      ],
+      "id": "87bcfe4f-e67b-4435-b2e7-926ae0368463",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "filter-group-id",
+              "leftValue": "={{ $('Zalo Trigger1').item.json.data.msgType }}",
+              "rightValue": "webchat",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "filter-has-image",
+              "leftValue": "={{ $json.message.attachments }}",
+              "rightValue": "",
+              "operator": {
+                "type": "any",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "d196d652-d3e4-4baf-a04b-6a9debb96e98",
+              "leftValue": "={{ $('Zalo Trigger1').item.json.data.msgType }}",
+              "rightValue": "chat.text",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "a125a331-d842-4b11-a066-22982d3adcf9",
+      "name": "Filter Message1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -9680,
+        8080
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ====================================================================\n// SMART MERGE IMAGE v5.0 (JSON TO SYNTAX CONVERTER)\n// ====================================================================\n\nconst geminiItems = $input.all();\nlet triggerItems = [];\ntry { triggerItems = $items(\"Zalo Trigger1\"); } catch (e) {}\nlet groupNodeItems = [];\ntry { groupNodeItems = $items(\"Lấy Thông Tin Nhóm1\"); } catch (e) {}\nlet filterItems = [];\ntry { filterItems = $items(\"Filter Message1\"); } catch (e) {}\n\nfunction sanitizeOrders(orders){if(!orders||!Array.isArray(orders))return[];let cleaned=[];for(let o of orders){let type=(o.type||'DE').toUpperCase();let nums=o.numbers||[];let amt=o.amount||0;if(type==='DE'||type==='LO'){let n3=[],n2=[];nums.forEach(n=>{if(n.length===3)n3.push(n);else n2.push(n)});if(n3.length)cleaned.push({type:'3CANG',numbers:n3,amount:amt});if(n2.length)cleaned.push({type:type,numbers:n2,amount:amt})}else if(type==='3CANG'){let v=nums.filter(n=>n!=='30'&&n!=='30-'&&n.length===3);if(v.length)cleaned.push({type:'3CANG',numbers:v,amount:amt})}else{cleaned.push(o)}}return cleaned}\n\nfunction jsonToSyntax(obj, isSplit2 = false) {\n  if (!obj || !obj.orders) return '';\n  obj.orders = sanitizeOrders(obj.orders);\n  let parts = [];\n  for (const o of obj.orders) {\n      let prefix = '';\n      switch (o.type) {\n          case 'DE': prefix = 'de'; break;\n          case 'LO': prefix = 'lo'; break;\n          case 'XIEN': prefix = 'xien'; break; case 'XIEN_VONG': prefix = 'xv'; break;\n          case '3CANG': prefix = '3c'; break;\n          case 'DAU': prefix = 'dau'; break;\n          case 'DIT': prefix = 'dit'; break;\n          default: prefix = 'de';\n      }\n      let nums = (o.numbers || []).join(' ');\n      let amt = o.amount || 0; if (isSplit2 && amt > 0) amt = amt / 2;\n      if (amt >= 1000) amt = (amt / 1000) + 'k';\n      parts.push(`${prefix} ${nums} = ${amt}`);\n  }\n  return parts.join(' ; ');\n}\n\nreturn geminiItems.map((item, index) => {\n  // 1. Context Data\n  let originItem = {};\n  if (triggerItems.length > 0) originItem = triggerItems[index]?.json || triggerItems[0]?.json || {};\n  else if (filterItems.length > 0) originItem = filterItems[index]?.json || {};\n\n  let zaloData = originItem.message?.data || originItem.data || originItem; let caption = zaloData.caption || zaloData.content || ''; let isSplit2 = /chia\\s*(?:doi|2)|:2|\\/2/i.test(caption); if (/:2|\\/2|chia\\s*2/i.test(originItem.message?.type)) isSplit2 = true;\n  \n  let groupInfo = null;\n  const filterItemJson = filterItems[index]?.json || {};\n  if (filterItemJson.groupInfo) groupInfo = filterItemJson.groupInfo;\n  if (!groupInfo && groupNodeItems.length > 0) {\n    const gItem = groupNodeItems[index] || groupNodeItems[0];\n    if (gItem && gItem.json) groupInfo = gItem.json.groupInfo || gItem.json; \n  }\n  if (!groupInfo) groupInfo = {};\n\n  // 2. Parse Gemini Content\n  let raw = item.json?.content?.parts?.[0]?.text ?? item.json?.parts?.[0]?.text ?? '';\n  // Remove markdown code blocks if present\n  let cleanJsonStr = raw.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();\n  \n  let finalContent = raw;\n  let parsedContent = null;\n  try {\n      parsedContent = JSON.parse(cleanJsonStr);\n  } catch (e) {\n      const m = cleanJsonStr.match(/\\{[\\s\\S]*\\}/);\n      if (m) { try { parsedContent = JSON.parse(m[0]); } catch (err) {} }\n  }\n  \n  if (parsedContent) {\n      finalContent = jsonToSyntax(parsedContent, isSplit2);\n      // Fallback if conversion empty\n      if (!finalContent.trim()) finalContent = raw;\n  }\n  \n  return {\n    json: {\n      groupInfo: groupInfo, \n      message: {\n        data: {\n          ...zaloData,\n          content: finalContent,\n          msgType: 'image_ocr_processed'\n        }\n      }\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -8848,
+        8432
+      ],
+      "id": "db093596-76b2-4791-ab13-d835ea059834",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash"
+        },
+        "text": "VVai trò:\nBạn là chuyên gia OCR xử lý dữ liệu lô đề.\nNhiệm vụ: Đọc ảnh và chuyển đổi thành chuỗi lệnh text ĐÃ ĐƯỢC CHUẨN HÓA HOÀN TOÀN.\n\nQUY TẮC SỐ 1: CHUẨN HÓA TIỀN TỆ (BẮT BUỘC):\n- Nếu thấy chữ \"triệu\", \"tr\", \"trieu\", \"t\" -> HÃY ĐỔI THÀNH \"000k\".\n  + Ví dụ: \"1 triệu\" -> Output: \"1000k\"\n  + Ví dụ: \"1 tr\" -> Output: \"1000k\"\n  + Ví dụ: \"2t\" -> Output: \"2000k\"\n- Nếu thấy số chưa có đơn vị (50, 500) -> Thêm \"k\".\n  + Ví dụ: \"500\" -> \"500k\"\n- Nếu thấy phép cộng (500+500) -> TÍNH TỔNG NGAY (1000k).\n\nQUY TẮC SỐ 2: XỬ LÝ DẤU CÂU & DÍNH CHỮ:\n- Tách rời dấu bằng \"=\" và các con số. Không để dính liền.\n  + Ảnh: \"77=1triệu\" -> Output: \"77 = 1000k\" (Có dấu cách 2 bên dấu bằng).\n  + Ảnh: \"88:500\" -> Output: \"88 = 500k\".\n\nQUY TẮC SỐ 3: BỐ CỤC & TỪ KHÓA:\n- Nối tất cả các dòng rời rạc thành 1 câu lệnh dài (nếu chúng thuộc về nhau).\n- Nhìn tiêu đề: Thấy \"Bao/Lô\" -> thêm \"bao lo\". Thấy \"Đề/De/Ne\" -> thêm \"de\".\n- Chuẩn hóa: \"Xiên 2\" -> \"xien2\", \"3 càng\" -> \"3c\".\n\nVÍ DỤ ÁP DỤNG:\n- Input:\n  Đề\n  22 33 44\n  = 1 triệu\n- Output: \"de 22 33 44 = 1000k\"\n\nYÊU CẦU OUTPUT JSON:\n{\n  \"content\": \"<chuỗi_lệnh_đã_chuẩn_hóa_thành_k>\",\n  \"raw_ocr\": \"<text_goc>\",\n  \"note\": \"ghi chú\"\n}",
+        "imageUrls": "={{ $json.fileUri }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -9040,
+        8432
+      ],
+      "id": "e6c1f7e2-9f22-448c-b4bd-a103ee5d64c3",
+      "name": "Analyze an image1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JvTYLjbxpick3Zqp",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "zaloGroup",
+        "operation": "getGroupInfo",
+        "groupId": "={{ $json.data.idTo }}"
+      },
+      "type": "n8n-nodes-ultimate.zalo",
+      "typeVersion": 1,
+      "position": [
+        -10336,
+        8128
+      ],
+      "id": "25ffc37a-11a7-4315-9bde-78adf878d9ff",
+      "name": "Lấy Thông Tin Nhóm1",
+      "credentials": {
+        "zaloApi": {
+          "id": "VJTNyWEr6rC8bT0K",
+          "name": "077902xx _ Cic Ai _ 10:38 05/01"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3bc19db7-9b79-4028-91f0-160476f791cd",
+              "name": "=groupInfo",
+              "value": "={{ $json.response }}",
+              "type": "string"
+            },
+            {
+              "id": "0f5d5640-c9a0-41ac-b0e8-9a86c2139af8",
+              "name": "=data",
+              "value": "={{ $('Zalo Trigger1').item.json.data }}",
+              "type": "object"
+            },
+            {
+              "id": "c0cc2e6d-e652-4cfd-ad22-922d05dfdb44",
+              "name": "=content",
+              "value": "={{ $('Zalo Trigger1').item.json.data.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -10080,
+        8208
+      ],
+      "id": "18697dcd-3b25-4eeb-9971-2c4fd74e2ae2",
+      "name": "Edit Fields3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Transform Config": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Gian Config": {
+      "main": [
+        [
+          {
+            "node": "Transform Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Message (With Date)1": {
+      "main": [
+        [
+          {
+            "node": "Append to Data_Log1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Parse Message (With Date)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zalo Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Lấy Thông Tin Nhóm1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Load Gian Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Upload a file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload a file1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Analyze an image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Message1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Analyze an image1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy Thông Tin Nhóm1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Filter Message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "saveManualExecutions": true,
+    "timeSavedMode": "fixed"
+  },
+  "versionId": "80e7996c-e366-4bac-9bc5-da136ceb10be",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f86c084fdb6050c4020990ca22c0cb3e5e933c68b5af59913da2f9d9c5f863fc"
+  },
+  "id": "pLtTKEKHQZbig8CW",
+  "tags": []
+}

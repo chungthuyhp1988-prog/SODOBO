@@ -1,0 +1,5 @@
+{
+  "name": "SODOBO",
+  "description": "Ứng dụng trực quan hóa dữ liệu lịch sử đặt cược từ Google Sheets, cung cấp biểu đồ phân tích xu hướng, thống kê người chơi và quản lý dòng tiền.",
+  "requestFramePermissions": []
+}
